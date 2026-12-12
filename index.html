@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATB Job Tracker</title>
+<meta name="apple-mobile-web-app-title" content="ATB Tracker">
+<meta name="application-name" content="ATB Tracker">
+<meta name="theme-color" content="#DF8026">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#FFF8EC;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1E1A16;text-align:center}
+  .card{padding:32px 24px;max-width:460px}
+  img{width:140px;height:auto}
+  h1{color:#6F4D1F;font-size:26px;margin:16px 0 6px}
+  a.btn{display:inline-block;margin-top:18px;background:#DF8026;color:#fff;text-decoration:none;
+        font-weight:700;font-size:20px;padding:16px 34px;border-radius:12px}
+  p.tip{margin-top:28px;font-size:15px;color:#6F4D1F;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="icon-512.png" alt="Across the Board Woodworking">
+  <h1>ATB Job Tracker</h1>
+  <a class="btn" id="go" href="https://script.google.com/macros/s/AKfycby1Eh0KK9cR6JnLELXZal9jXB58xp_ZIJoFIJ8uKRKO5uWzdIfo3foKmPLhTP-xgJf2OA/exec">Open Tracker</a>
+  <p class="tip" id="tip">On an iPad: tap the Share button, then <b>Add to Home Screen</b>, to get the ATB icon.</p>
+</div>
+<script>
+  // Home-screen shortcut opens ?go -> jump straight into the tracker (in regular Safari, so the Google sign-in is shared).
+  var go = document.getElementById('go').href;
+  if (/[?&]go\b/.test(location.search)) {
+    document.getElementById('tip').textContent = 'Opening the tracker…';
+    location.replace(go);
+  } else if (history.replaceState) {
+    // So "Add to Home Screen" saves the auto-open address.
+    history.replaceState(null, '', location.pathname + '?go');
+  }
+</script>
+</body>
+</html>
